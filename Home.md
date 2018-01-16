@@ -23,10 +23,11 @@ It currently supports only the first partition, and 32 zones.  Contact and Motio
 Gate openers require a contact sensor zone to indicate whether the door is open or closed.
 
 The platform config items are:
-            "platform": "Paradox",
-            "ip": "192.168.1.1",
-            "port": 10000,
-            "password": "password",
+"platform": "Paradox",
+"ip": "192.168.1.1",
+"port": 10000,
+"password": "password",
+
 These should be obvious and will need to match your setup.
 
 The config for the various accessories on the platform are configured in the your config file.
@@ -36,34 +37,23 @@ It models the HomeKit Security system. At this stage it only takes the config it
 
 ## Contact sensor
 It models a contact sensor in HomeKit. There can be multiple contact sensors configured.  The config items are:
-        		{
-        		"name": "Back Door",
-        		"config": {
-        			"type": "Contact Sensor",
-        			"zone": 3
-        			}
-        	 	},
+"name": "Back Door",
+"type": "Contact Sensor",
+"zone": 3
 
 ## Motion sensor
 It models a motion sensor in HomeKit. There can be multiple motion sensors configured.  The config items are:
-        		{
-        		"name": "Bedroom",
-        		"config": {
-        			"type": "Motion Sensor",
-        			"zone": 2
-        			}
-        	 	},
+"name": "Bedroom",
+"type": "Motion Sensor",
+"zone": 2
 
 ## Garage Door Opener
 It models a garage door opener in HomeKit. There can be multiple garage door openers configured.  The door matches a PGM number that will open/close the door, and a contact sensor alarm zone that indicates whether the door is open or closed.   It also includes a time period that it takes to open or close the door. It can also be used for gate openers. The config items are:
-        		{
-                        "name": "Garage Door",
-        		"config": {
-        			"type": "Garage Door",
-        			"zone": 1,
-        			"pgm": 0,
-                                "doorOpensInSeconds": 15
-                         },
+"name": "Garage Door",
+"type": "Garage Door",
+"zone": 1,
+"pgm": 0,
+"doorOpensInSeconds": 15
 
 Please note:
 The maximum password length is 16 characters.
