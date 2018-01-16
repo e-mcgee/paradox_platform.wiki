@@ -37,23 +37,23 @@ It models the HomeKit Security system. At this stage it only takes the config it
 
 ## Contact sensor
 It models a contact sensor in HomeKit. There can be multiple contact sensors configured.  The config items are:
-"name": "Back Door",
+"name": "<contact sensor name>",
 "type": "Contact Sensor",
-"zone": 3
+"zone": <alarm zone number> (please remember zone numbering starts at 0)
 
 ## Motion sensor
 It models a motion sensor in HomeKit. There can be multiple motion sensors configured.  The config items are:
-"name": "Bedroom",
+"name": "<motion sensor name>",
 "type": "Motion Sensor",
-"zone": 2
+"zone": <alarm zone number> (please remember zone numbering starts at 0)
 
 ## Garage Door Opener
 It models a garage door opener in HomeKit. There can be multiple garage door openers configured.  The door matches a PGM number that will open/close the door, and a contact sensor alarm zone that indicates whether the door is open or closed.   It also includes a time period that it takes to open or close the door. It can also be used for gate openers. The config items are:
-"name": "Garage Door",
+"name": "<garage door or gate name",
 "type": "Garage Door",
-"zone": 1,
-"pgm": 0,
-"doorOpensInSeconds": 15
+"zone": <alarm zone number> (please remember zone numbering starts at 0),
+"pgm": <alarm PGM number> (please remember PGM numbering starts at 0),
+"doorOpensInSeconds": <number of seconds to open or close>
 
 Please note:
 The maximum password length is 16 characters.
