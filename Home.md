@@ -44,7 +44,7 @@ It models a contact sensor in HomeKit. There can be multiple contact sensors con
         			}
         	 	},
 
-## Motion sensor.
+## Motion sensor
 It models a motion sensor in HomeKit. There can be multiple motion sensors configured.  The config items are:
         		{
         		"name": "Bedroom",
