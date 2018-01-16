@@ -23,10 +23,10 @@ It currently supports only the first partition, and 32 zones.  Contact and Motio
 Gate openers require a contact sensor zone to indicate whether the door is open or closed.
 
 The platform config items are:
-"platform": "Paradox",
-"ip": "192.168.1.1",
-"port": 10000,
-"password": "password",
+"platform": "<Platform name e.g. Paradox>",
+"ip": "<x.x.x.x>",
+"port": <Port number>, (this is normally 10000)
+"password": "<your alarm password>",
 
 These should be obvious and will need to match your setup.
 
