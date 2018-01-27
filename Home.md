@@ -10,6 +10,8 @@ The new version finally supports 2 partitions.  I found a way to read the second
 If the second partition is not implemented, use "inactive" as its name so that it is not loaded into homebridge.
 See the updated sample config.json file.
 
+I added a switch control accessory to the Paradox platform to control connection status to the alarm. This is useful if you want to connect to the alarm with other apps such as iParadox or the Web page. You simply toggle the switch to control logged in status.
+
 The plugin works on the principle that the platform logs into the alarm every 10 seconds and reads the status of the alarm and zones. If the states are received correctly, homebridge is updated with the new statuses.
 
 The plugin supports the following paradox accessories:
@@ -59,5 +61,5 @@ It models a garage door opener in HomeKit. There can be multiple garage door ope
 "pgm": <alarm PGM number> (please remember PGM numbering starts at 0),
 "doorOpensInSeconds": <number of seconds to open or close>
 
-Please note:
+## Please note:
 The maximum password length is 16 characters.
