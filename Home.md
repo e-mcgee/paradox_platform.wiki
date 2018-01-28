@@ -12,7 +12,7 @@ See the updated sample config.json file.
 
 I added a switch control accessory to the Paradox platform to control connection status to the alarm. This is useful if you want to connect to the alarm with other apps such as iParadox or the Web page. You simply toggle the switch to control logged in status.
 
-The plugin works on the principle that the platform logs into the alarm every 10 seconds and reads the status of the alarm and zones. If the states are received correctly, homebridge is updated with the new statuses.
+The plugin works on the principle that the platform logs into the alarm every 10 seconds and reads the status of the alarm and zones. If the states are received correctly, homebridge is updated with the new statuses. It keeps one login to the alarm and maintains that should it fail.  This ensures quick response from the alarm which is especially important for PGM operation.  The Paradox alarm only allows one process to login so it will block all other apps so if you temporarily want to use something else simply use the switch control to disable the plugin login.  The switch control will indicate the communication status with the alarm.
 
 The plugin supports the following paradox accessories:
 1) The alarm (2 partition).
