@@ -25,10 +25,10 @@ It currently supports 2 partition, and 32 zones.  Contact and Motion sensors are
 Gate openers require a contact sensor zone to indicate whether the door is open or closed.
 
 The platform config items are:
-"platform": "<Platform name e.g. Paradox>",
-"ip": "<x.x.x.x>",
-"port": <Port number>, (this is normally 10000)
-"password": "<your alarm password>"
+1) "platform": "<Platform name e.g. Paradox>",
+2) "ip": "<x.x.x.x>",
+3) "port": <Port number> (this is normally 10000),
+4) "password": "<your alarm password>".
 
 These should be obvious and will need to match your setup.
 
