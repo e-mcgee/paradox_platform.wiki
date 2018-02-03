@@ -28,9 +28,17 @@ The platform config items are:
 "platform": "<Platform name e.g. Paradox>",
 "ip": "<x.x.x.x>",
 "port": <Port number>, (this is normally 10000)
-"password": "<your alarm password>",
+"password": "<your alarm password>"
 
 These should be obvious and will need to match your setup.
+
+The platform also allows the configuration of all the delays between commands you can tune for your specific setup. The following are available with their defaults (tine in milliseconds):
+1) "logindelay": 3800 this is the time it takes to login to the alarm in total.
+2) "polldelay": 5000 this is the time between zone and alarm status reads.
+3) "waitafterlogin": 600 this is the time the plugin waits after login before new commands should be sent.
+4) "delaybetweencmds": 250 this is the time the plugin waits between sending commands to the alarm.
+5) "logoutdelay": 500 this is the time the plugin waits after sending the logout command.
+6) "logindelayafterreconnect": 1000 this is the time the plugin waits after it logged back in (used with disconnect switch and when link to alarm is lost).
 
 The config for the various accessories on the platform are configured in the your config file.
 
