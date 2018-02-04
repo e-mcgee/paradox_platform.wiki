@@ -46,7 +46,7 @@ The platform also allows the configuration of all the delays between commands yo
 
 The platform also supports monitor of status of zones and alarm partitions in MQTT.  This is very useful if you want to integrate with other MQTT enabled systems and in particular if you use Node-RED. The following MQTT configuration items are available for the platform (see sample config.json):
 1) "mqtt": true|false - determines if MQTT is used or not
-2) "mqtturl": "mqtt:/\<url\>" - the URL to your MQTT broker
+2) "mqtturl": "mqtt://\<url\>" - the URL to your MQTT broker
 3) "qos": 0|1|2 - the required MQTT quality of service
 4) "retain": true|false - MQTT persistence configuration
 5) "mqttusername": "user" - The MQTT Username for your MQTT broker
