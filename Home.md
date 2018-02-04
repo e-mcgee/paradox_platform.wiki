@@ -53,36 +53,41 @@ The platform also supports monitor of status of zones and alarm partitions in MQ
 6) "mqttpassword": "password" -  The MQTT Password for your MQTT broker
 
 If MQTT is enabled each accessory needs an added config item which is the MQTT Topic that it will publish the status of the accessory to your broker.  This topic can be subscribed to in order to use for integration.  Each accessory is required the following:
+
 "topic": "\<MQTT Topic to publish to\>"
 
 The config for the various accessories on the platform are configured in the your config file.
 
 ## Alarm
 It models the HomeKit Security system. The config items are:
-"type": "Alarm",
-"partition": 0 or 1
+1) "type": "Alarm",
+2) "partition": 0 or 1
+3) "topic": "\<MQTT Topic to publish to\>"
 
 There must be two Alarms configured, one for each partition. If you are not using the second partition simply call it "inactive" so that it is not loaded into homebridge as an accessory.
 
 ## Contact sensor
 It models a contact sensor in HomeKit. There can be multiple contact sensors configured.  The config items are:
-"name": "<contact sensor name>",
-"type": "Contact Sensor",
-"zone": <alarm zone number> (please remember zone numbering starts at 0)
+1) "name": "<contact sensor name>",
+2) "type": "Contact Sensor",
+3) "zone": <alarm zone number> (please remember zone numbering starts at 0)
+4) "topic": "\<MQTT Topic to publish to\>"
 
 ## Motion sensor
 It models a motion sensor in HomeKit. There can be multiple motion sensors configured.  The config items are:
-"name": "<motion sensor name>",
-"type": "Motion Sensor",
-"zone": <alarm zone number> (please remember zone numbering starts at 0)
+1) "name": "<motion sensor name>",
+2) "type": "Motion Sensor",
+3) "zone": <alarm zone number> (please remember zone numbering starts at 0)
+4) "topic": "\<MQTT Topic to publish to\>"
 
 ## Garage Door Opener
 It models a garage door opener in HomeKit. There can be multiple garage door openers configured.  The door matches a PGM number that will open/close the door, and a contact sensor alarm zone that indicates whether the door is open or closed.   It also includes a time period that it takes to open or close the door. It can also be used for gate openers. The config items are:
-"name": "<garage door or gate name",
-"type": "Garage Door",
-"zone": <alarm zone number> (please remember zone numbering starts at 0),
-"pgm": <alarm PGM number> (please remember PGM numbering starts at 0),
-"doorOpensInSeconds": <number of seconds to open or close>
+1) "name": "<garage door or gate name",
+2) "type": "Garage Door",
+3) "zone": <alarm zone number> (please remember zone numbering starts at 0),
+4) "pgm": <alarm PGM number> (please remember PGM numbering starts at 0),
+5) "doorOpensInSeconds": <number of seconds to open or close>
+6) "topic": "\<MQTT Topic to publish to\>"
 
 ## Please note:
 The maximum password length is 16 characters.
