@@ -4,7 +4,7 @@ I have tested on my Paradox MG5050 v4 and IP100.  It also seems to work with IP1
 
 The code is based on Tertiush Python scripts, code I adopted from a Raspberry Pi Garage Door Opener, as well as several sample homebridge accessories/platforms I could find.
 
-The plugin requires homebridge version 0.4.36 or higher.
+The platform requires homebridge version 0.4.36 or higher.
 
 The new version finally supports 2 partitions.  I found a way to read the second partition state.  The config.json file now requires 2 alarm accessories.  These include the name and partition number.
 If the second partition is not implemented, use "inactive" as its name so that it is not loaded into homebridge.
@@ -12,9 +12,9 @@ See the updated sample config.json file.
 
 I added a switch control accessory to the Paradox platform to control connection status to the alarm. This is useful if you want to connect to the alarm with other apps such as iParadox or the Web page. You simply toggle the switch to control logged in status.
 
-The plugin works on the principle that the platform logs into the alarm every 10 seconds and reads the status of the alarm and zones. If the states are received correctly, homebridge is updated with the new statuses. It keeps one login to the alarm and maintains that should it fail.  This ensures quick response from the alarm which is especially important for PGM operation.  The Paradox alarm only allows one process to login so it will block all other apps so if you temporarily want to use something else simply use the switch control to disable the plugin login.  The switch control will indicate the communication status with the alarm.
+The platform works on the principle that the platform logs into the alarm every 10 seconds and reads the status of the alarm and zones. If the states are received correctly, homebridge is updated with the new statuses. It keeps one login to the alarm and maintains that should it fail.  This ensures quick response from the alarm which is especially important for PGM operation.  The Paradox alarm only allows one process to login so it will block all other apps so if you temporarily want to use something else simply use the switch control to disable the platform login to the alarm.  The switch control will indicate the communication status with the alarm.
 
-The plugin supports the following paradox accessories:
+The platform supports the following paradox accessories:
 1) The alarm (2 partition).
 2) Contact sensor.
 3) Motion sensor.
@@ -23,6 +23,8 @@ The plugin supports the following paradox accessories:
 It currently supports 2 partition, and 32 zones.  Contact and Motion sensors are directly mapped to similar zones and can be named. They will appear in HomeKit with these names.
 
 Gate openers require a contact sensor zone to indicate whether the door is open or closed.
+
+## Platform configuration
 
 The platform config items are:
 1) "platform": "<Platform name e.g. Paradox>",
@@ -40,16 +42,18 @@ The platform also allows the configuration of all the delays between commands yo
 5) "logoutdelay": 500 this is the time the plugin waits after sending the logout command.
 6) "logindelayafterreconnect": 1000 this is the time the plugin waits after it logged back in (used with disconnect switch and when link to alarm is lost).
 
+## Platform MQTT configuration
+
 The platform also supports monitor of status of zones and alarm partitions in MQTT.  This is very useful if you want to integrate with other MQTT enabled systems and in particular if you use Node-RED. The following MQTT configuration items are available for the platform (see sample config.json):
 1) "mqtt": true|false - determines if MQTT is used or not
-2) "mqtturl": "mqtt:/<url>" - the URL to your MQTT broker
+2) "mqtturl": "mqtt:/\<url\>" - the URL to your MQTT broker
 3) "qos": 0|1|2 - the required MQTT quality of service
 4) "retain": true|false - MQTT persistence configuration
 5) "mqttusername": "user" - The MQTT Username for your MQTT broker
 6) "mqttpassword": "password" -  The MQTT Password for your MQTT broker
 
 If MQTT is enabled each accessory needs an added config item which is the MQTT Topic that it will publish the status of the accessory to your broker.  This topic can be subscribed to in order to use for integration.  Each accessory is required the following:
-"topic": "<MQTT Topic to publish to>"
+"topic": "\<MQTT Topic to publish to\>"
 
 The config for the various accessories on the platform are configured in the your config file.
 
