@@ -60,8 +60,9 @@ The config for the various accessories on the platform are configured in the you
 
 ## Alarm
 It models the HomeKit Security system. The config items are:
+1) "name": "\<Alarm_Partition_1|2\>"
 1) "type": "Alarm",
-2) "partition": 0 or 1
+2) "partition": 0|1
 3) "topic": "\<MQTT Topic to publish to\>"
 
 There must be two Alarms configured, one for each partition. If you are not using the second partition simply call it "inactive" so that it is not loaded into homebridge as an accessory.
