@@ -71,22 +71,22 @@ There must be two Alarms configured, one for each partition. If you are not usin
 It models a contact sensor in HomeKit. There can be multiple contact sensors configured.  The config items are:
 1) "name": "\<contact sensor name\>",
 2) "type": "Contact Sensor",
-3) "zone": \<alarm zone number\> (please remember zone numbering starts at 0)
+3) "zone": \<alarm zone number of contact sensor\> (please remember zone numbering starts at 0)
 4) "topic": "\<MQTT Topic to publish to\>"
 
 ## Motion sensor
 It models a motion sensor in HomeKit. There can be multiple motion sensors configured.  The config items are:
 1) "name": "\<motion sensor name\>",
 2) "type": "Motion Sensor",
-3) "zone": \<alarm zone number\> (please remember zone numbering starts at 0)
+3) "zone": \<alarm zone number of motion sensor\> (please remember zone numbering starts at 0)
 4) "topic": "\<MQTT Topic to publish to\>"
 
 ## Garage Door Opener
 It models a garage door opener in HomeKit. There can be multiple garage door openers configured.  The door matches a PGM number that will open/close the door, and a contact sensor alarm zone that indicates whether the door is open or closed.   It also includes a time period that it takes to open or close the door. It can also be used for gate openers. The config items are:
 1) "name": "\<garage door or gate name\>",
 2) "type": "Garage Door",
-3) "zone": \<alarm zone number\> (please remember zone numbering starts at 0),
-4) "pgm": \<alarm PGM number\> (please remember PGM numbering starts at 0),
+3) "zone": \<alarm zone number of contact sensor on door\> (please remember zone numbering starts at 0),
+4) "pgm": \<alarm PGM number for controlling opening or closing of door\> (please remember PGM numbering starts at 0),
 5) "doorOpensInSeconds": \<number of seconds to open or close\>
 6) "topic": "\<MQTT Topic to publish to\>"
 
