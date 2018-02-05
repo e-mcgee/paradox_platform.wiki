@@ -3,3 +3,4 @@
 ### [Alarm](https://github.com/e-mcgee/paradox_platform/wiki#alarm)
 ### [Contact Sensor](https://github.com/e-mcgee/paradox_platform/wiki#contact-sensor)
 ### [Motion Sensor](https://github.com/e-mcgee/paradox_platform/wiki#motion-sensor)
+### [Garage Door Opener](https://github.com/e-mcgee/paradox_platform/wiki#garage-door-opener)
