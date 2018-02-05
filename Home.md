@@ -91,4 +91,5 @@ It models a garage door opener in HomeKit. There can be multiple garage door ope
 6) "topic": "\<MQTT Topic to publish to\>"
 
 ## Please note:
-The maximum password length is 16 characters.
+* The maximum password length is 16 characters.
+* The platform requires homebridge version 0.4.36 or higher
