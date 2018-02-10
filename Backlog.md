@@ -1,2 +1,1 @@
 1) MQTT interface support for platform - will be useful for automation with Node-RED (Done - in testing).
-2) Consider using a command queue that will handle simultaneous commands from Home App automation (Done with flags to prevent simultaneous commands - in testing).
