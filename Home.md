@@ -12,13 +12,15 @@ See the updated sample config.json file.
 
 I added a switch control accessory to the Paradox platform to control connection status to the alarm. This is useful if you want to connect to the alarm with other apps such as iParadox or the Web page. You simply toggle the switch to control logged in status.
 
-The platform works on the principle that it logs into the alarm and then polls the alarm every few seconds to read the status of the alarm and zones. The poll delay is configurable.  If the states are received correctly, HomeKit is updated with the new status values and if configured the status values are published to a MQTT broker. The platform remains logged in to the alarm and maintains the login should it fail.  The continuous login ensures quick response from the alarm which is especially important for PGM operation.  The Paradox alarm only allows one process to login so once logged in, the platform blocks all other apps from accessing the alarm. Should you temporarily want to use something else (e.g. iParadox) simply use the switch control to disable the platform login to the alarm.  The switch control will indicate the communication status with the alarm. Simply reconnect after use of the other application by toggling the switch.
+The platform works on the principle that it logs into the alarm and then reads events received from the alarm to set the zone and alarm status.  In addition it polls the alarm a configurable number of seconds to explicitly read the status of the alarm and zones and set them accordingly. This poll delay is configurable.  If the states are received correctly, HomeKit is updated with the new status values and if configured the status values are published to a MQTT broker. The platform remains logged in to the alarm and maintains the login should it fail.  The continuous login ensures quick response of the alarm which is especially important for PGM operation as well as the received events.
+
+The Paradox alarm only allows one process to login so once logged in, the platform blocks all other apps from accessing the alarm. Should you temporarily want to use something else (e.g. iParadox) simply use the switch control to disable the platform login to the alarm.  The switch control will indicate the communication status with the alarm. Simply reconnect after use of the other application by toggling the switch.
 
 The platform supports the following paradox accessories:
 1) The alarm (2 partition).
 2) Contact sensor.
 3) Motion sensor.
-4) PGM's (modelled as a gate opener).
+4) PGM's (modelled as a garage door opener).
 
 It currently supports 2 partition, and 32 zones.  Contact and Motion sensors are directly mapped to similar zones and can be named. They will appear in HomeKit with these names.
 
