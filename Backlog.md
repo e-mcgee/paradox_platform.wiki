@@ -1,1 +1,2 @@
 1) MQTT interface support for platform - will be useful for automation with Node-RED (Done - in testing).
+2) Use Events received from alarm to change status of zones and alarms in addition to poll loop. This will ensure that the zone and alarm events are reported immediately and that additional information be extracted and passed to HomeKit. (Currently in development. Zones completed but alarm still in progress).
