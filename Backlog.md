@@ -1,5 +1,4 @@
-1) MQTT interface support for platform - will be useful for automation with Node-RED (Done - in testing).
-2) Use events received from alarm to change status of zones and alarms in addition to poll loop. This will ensure that the zone and alarm events are reported immediately and that additional information be extracted and passed to HomeKit. Poll loop confirms status regularly and is safety bet to catch status should an event not be caught properly since events are broadcast and may be missed. Poll loop can then also be made longer as it is only the safety net (Done - in testing).
-3) With above ensure that Alarm triggered is reported correctly to HomeKit immediately. (difficult to test as alarm must be triggered to test).
+1) Use events received from alarm to change status of zones and alarms in addition to poll loop. This will ensure that the zone and alarm events are reported immediately and that additional information be extracted and passed to HomeKit. Poll loop confirms status regularly and is safety bet to catch status should an event not be caught properly since events are broadcast and may be missed. Poll loop can then also be made longer as it is only the safety net (Done - in testing).
+2) With above ensure that Alarm triggered is reported correctly to HomeKit immediately. (Done - difficult to test as alarm must be triggered to test).
+3) Report alarm troubles to HomeKit (started with some).
 4) Separate Paradox alarm code into a Paradox module.
-5) Report alarm troubles to HomeKit (started with some).
