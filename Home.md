@@ -68,7 +68,6 @@ It models the HomeKit Security system. The config items are:
 2) "type": "Alarm",
 3) "partition": 0|1
 4) "topic": "\<MQTT Topic to publish to\>"
-5) "debounceDelay": \<Milliseconds to ignore state changes after a state change is detected\>
 
 There must be two Alarms configured, one for each partition. If you are not using the second partition simply call it "inactive" so that it is not loaded into homebridge as an accessory.
 
