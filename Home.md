@@ -25,6 +25,7 @@ The platform supports the following paradox accessories:
 It currently supports 2 partition, and 32 zones.  Contact and Motion sensors are directly mapped to similar zones and can be named. They will appear in HomeKit with these names.
 
 Gate openers require a contact sensor zone to indicate whether the door is open or closed.
+
 I added a software debounce feature for all zones. I found on my garage door and gate that I would get a bouncing state at the moment of open or close with the new event driven state change. So I added a configurable debounce period per zone where once a state change is noticed all changes during the debounce period will be ignored.
 
 ## Platform configuration
