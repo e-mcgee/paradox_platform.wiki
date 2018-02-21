@@ -38,7 +38,7 @@ The platform config items are:
 
 These should be obvious and will need to match your setup.
 
-The platform also allows the configuration of all the delays between commands you can tune for your specific setup. The following are available with their defaults (tine in milliseconds):
+The platform also allows the configuration of all the delays between commands you can tune for your specific setup. The following are available with their defaults (time in milliseconds):
 1) "logindelay": 3800 this is the time it takes to login to the alarm in total.
 2) "polldelay": 5000 this is the time between zone and alarm status reads.
 3) "waitafterlogin": 600 this is the time the plugin waits after login before new commands should be sent.
