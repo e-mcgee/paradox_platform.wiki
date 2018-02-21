@@ -25,6 +25,7 @@ The platform supports the following paradox accessories:
 It currently supports 2 partition, and 32 zones.  Contact and Motion sensors are directly mapped to similar zones and can be named. They will appear in HomeKit with these names.
 
 Gate openers require a contact sensor zone to indicate whether the door is open or closed.
+I added a software debounce feature for all zones. I found on my garage door and gate that I would get a bouncing state at the moment of open or close with the new event driven state change. So I added a configurable debounce period per zone where once a state change is noticed all changes during the debounce period will be ignored.
 
 ## Platform configuration
 
@@ -63,9 +64,10 @@ The config for the various accessories on the platform are configured in the you
 ## Alarm
 It models the HomeKit Security system. The config items are:
 1) "name": "\<Alarm_Partition_1|2\>"
-1) "type": "Alarm",
-2) "partition": 0|1
-3) "topic": "\<MQTT Topic to publish to\>"
+2) "type": "Alarm",
+3) "partition": 0|1
+4) "topic": "\<MQTT Topic to publish to\>"
+5) "debounceDelay": \<Milliseconds to ignore state changes after a state change is detected\>
 
 There must be two Alarms configured, one for each partition. If you are not using the second partition simply call it "inactive" so that it is not loaded into homebridge as an accessory.
 
@@ -75,6 +77,7 @@ It models a contact sensor in HomeKit. There can be multiple contact sensors con
 2) "type": "Contact Sensor",
 3) "zone": \<alarm zone number of contact sensor\> (please remember zone numbering starts at 0)
 4) "topic": "\<MQTT Topic to publish to\>"
+5) "debounceDelay": \<Milliseconds to ignore state changes after a state change is detected\>
 
 ## Motion sensor
 It models a motion sensor in HomeKit. There can be multiple motion sensors configured.  The config items are:
@@ -82,6 +85,7 @@ It models a motion sensor in HomeKit. There can be multiple motion sensors confi
 2) "type": "Motion Sensor",
 3) "zone": \<alarm zone number of motion sensor\> (please remember zone numbering starts at 0)
 4) "topic": "\<MQTT Topic to publish to\>"
+5) "debounceDelay": \<Milliseconds to ignore state changes after a state change is detected\>
 
 ## Garage Door Opener
 It models a garage door opener in HomeKit. There can be multiple garage door openers configured.  The door matches a PGM number that will open/close the door, and a contact sensor alarm zone that indicates whether the door is open or closed.   It also includes a time period that it takes to open or close the door. It can also be used for gate openers. The config items are:
@@ -91,6 +95,7 @@ It models a garage door opener in HomeKit. There can be multiple garage door ope
 4) "pgm": \<alarm PGM number for controlling opening or closing of door\> (please remember PGM numbering starts at 0),
 5) "doorOpensInSeconds": \<number of seconds to open or close\>
 6) "topic": "\<MQTT Topic to publish to\>"
+7) "debounceDelay": \<Milliseconds to ignore state changes after a state change is detected\>
 
 ## Please note:
 * The maximum password length is 16 characters.
