@@ -20,7 +20,8 @@ The platform supports the following paradox accessories:
 1) The alarm (2 partition).
 2) Contact sensor.
 3) Motion sensor.
-4) PGM's (modelled as a garage door opener).
+4) Smoke Sensor.
+5) PGM's (modelled as a garage door opener).
 
 It currently supports 2 partition, and 32 zones.  Contact and Motion sensors are directly mapped to similar zones and can be named. They will appear in HomeKit with these names.
 
@@ -84,6 +85,14 @@ It models a motion sensor in HomeKit. There can be multiple motion sensors confi
 1) "name": "\<motion sensor name\>",
 2) "type": "Motion Sensor",
 3) "zone": \<alarm zone number of motion sensor\> (please remember zone numbering starts at 0)
+4) "topic": "\<MQTT Topic to publish to\>"
+5) "debounceDelay": \<Milliseconds to ignore state changes after a state change is detected\>
+
+## Smoke sensor
+It models a smoke sensor in HomeKit. There can be multiple smoke sensors configured.  The config items are:
+1) "name": "\<smoke sensor name\>",
+2) "type": "Smoke Sensor",
+3) "zone": \<alarm zone number of smoke sensor\> (please remember zone numbering starts at 0)
 4) "topic": "\<MQTT Topic to publish to\>"
 5) "debounceDelay": \<Milliseconds to ignore state changes after a state change is detected\>
 
