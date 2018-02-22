@@ -2,4 +2,5 @@
 2) A side effect of implementing 1 is that I now need to debounce contact sensors as my garage door and gate sensors trigger false open and close events due to the movement of the door when passing the sensor.  To deal with this I implemented a software debounce feature.  Each zone has a configurable debounce period in which subsequent events are ignored.(Done - in testing).
 2) With above ensure that Alarm triggered is reported correctly to HomeKit immediately. Needed to implement a fix as initial version crashed plugin. (Done - difficult to test as alarm must be triggered to test).
 3) Report alarm troubles to HomeKit (started with some).
+4) Added smoke sensor accessory (Done - in testing).
 4) Separate Paradox alarm code into a Paradox module.
