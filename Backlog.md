@@ -4,3 +4,4 @@
 4) Report alarm troubles to HomeKit (started with some).
 5) Added smoke sensor accessory (Done - in testing).
 6) Separate Paradox alarm code into a Paradox module.
+7) Add support for alarm and garage door control through MQTT (In progress)
